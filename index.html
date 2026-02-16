@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shah Mansi - UI/UX Designer & Developer Resume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Professional Resume Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .resume {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 35% 65%;
+            transition: all 0.3s ease;
+        }
+
+        /* Left Panel - Dark Theme */
+        .left-panel {
+            background: #1a1b2f;
+            color: #fff;
+            padding: 2rem;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #6366F1;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            text-align: center;
+        }
+
+        .title {
+            color: #6366F1;
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+            border-bottom: 2px solid #6366F1;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: #6366F1;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #b4b4c8;
+        }
+
+        .contact-info li i {
+            width: 20px;
+            color: #6366F1;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.2);
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .education-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .education-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .education-item .institution {
+            color: #6366F1;
+            font-size: 0.85rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .education-item .date {
+            color: #b4b4c8;
+            font-size: 0.8rem;
+        }
+
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .language-item span:last-child {
+            color: #6366F1;
+        }
+
+        /* Right Panel - Light Theme */
+        .right-panel {
+            padding: 2rem;
+            background: #fff;
+        }
+
+        .about {
+            margin-bottom: 2rem;
+        }
+
+        .about h3 {
+            color: #1a1b2f;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .about h3 i {
+            color: #6366F1;
+        }
+
+        .about p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .experience-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.3rem;
+        }
+
+        .experience-header h4 {
+            color: #1a1b2f;
+            font-size: 1rem;
+        }
+
+        .experience-header .date {
+            color: #6366F1;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .company {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-item ul li {
+            color: #4a5568;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .experience-item ul li::before {
+            content: "▹";
+            color: #6366F1;
+            position: absolute;
+            left: 0;
+        }
+
+        .projects {
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid #6366F1;
+        }
+
+        .project-card h4 {
+            color: #1a1b2f;
+            margin-bottom: 0.3rem;
+        }
+
+        .project-card p {
+            color: #4a5568;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tags span {
+            background: #e2e8f0;
+            color: #4a5568;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+        }
+
+        .certificates {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .cert-item {
+            background: #f8fafc;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .cert-item i {
+            color: #6366F1;
+            margin-right: 0.5rem;
+        }
+
+        .cert-item h5 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cert-item p {
+            color: #718096;
+            font-size: 0.75rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 1.5rem 0;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #6366F1;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .download-btn {
+                display: none;
+            }
+            .resume {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            .resume {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">
+        <i class="fas fa-download"></i>
+        Download PDF
+    </button>
+
+    <div class="resume">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="profile-img">
+                <img src="ChatGPT Image Aug 13, 2025, 08_27_48 PM.png" alt="Shah Mansi">
+            </div>
+            
+            <div class="name">Shah Mansi</div>
+            <div class="title">UI/UX Designer & Web Developer</div>
+
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-phone-alt"></i>
+                    Contact
+                </div>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        +91 12345 67890
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        shahmansi@email.com
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Ahmedabad, India
+                    </li>
+                    <li>
+                        <i class="fab fa-linkedin"></i>
+                        linkedin.com/in/shahmansi
+                    </li>
+                    <li>
+                        <i class="fab fa-github"></i>
+                        github.com/shahmansi
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-code"></i>
+                    Skills
+                </div>
+                <div class="skills">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Adobe XD</span>
+                    <span class="skill-tag">UI/UX Design</span>
+                    <span class="skill-tag">Responsive Design</span>
+                    <span class="skill-tag">Wireframing</span>
+                    <span class="skill-tag">Prototyping</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Education
+                </div>
+                <div class="education-item">
+                    <h4>Diploma in Computer Engineering</h4>
+                    <div class="institution">Silver Oak University</div>
+                    <div class="date">2022 - 2025</div>
+                </div>
+                <div class="education-item">
+                    <h4>Certifications</h4>
+                    <div class="institution">Full Stack Development</div>
+                    <div class="date">2024</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-language"></i>
+                    Languages
+                </div>
+                <div class="language-item">
+                    <span>English</span>
+                    <span>Professional</span>
+                </div>
+                <div class="language-item">
+                    <span>Hindi</span>
+                    <span>Native</span>
+                </div>
+                <div class="language-item">
+                    <span>Gujarati</span>
+                    <span>Native</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">
+                    <i class="fas fa-heart"></i>
+                    Interests
+                </div>
+                <div class="skills">
+                    <span class="skill-tag">UI Design</span>
+                    <span class="skill-tag">3D Design</span>
+                    <span class="skill-tag">Photography</span>
+                    <span class="skill-tag">Reading</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="about">
+                <h3>
+                    <i class="fas fa-user"></i>
+                    About Me
+                </h3>
+                <p>
+                    Creative UI/UX Designer and Web Developer with a passion for building stunning, 
+                    functional digital experiences. Specializing in modern JavaScript, CSS animations, 
+                    and user-centered design. I blend aesthetic design with technical expertise to 
+                    create websites that users love.
+                </p>
+            </div>
+
+            <div class="about">
+                <h3>
+                    <i class="fas fa-briefcase"></i>
+                    Work Experience
+                </h3>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h4>Web Development Intern</h4>
+                        <span class="date">May 2024 - July 2024</span>
+                    </div>
+                    <span class="company">SoftSolutions</span>
+                    <ul>
+                        <li>Developed responsive web pages using HTML, CSS, JavaScript and PHP</li>
+                        <li>Collaborated with design team to improve UI/UX across multiple projects</li>
+                        <li>Implemented database solutions and improved site performance</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h4>Frontend Developer</h4>
+                        <span class="date">2023 - Present</span>
+                    </div>
+                    <span class="company">Freelance</span>
+                    <ul>
+                        <li>Designed and developed responsive web applications for various clients</li>
+                        <li>Created modern UI components with focus on user experience</li>
+                        <li>Collaborated with designers to bring mockups to life</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="projects">
+                <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-code-branch" style="color: #6366F1;"></i>
+                    Featured Projects
+                </h3>
+
+                <div class="project-card">
+                    <h4>3D Furniture Configurator</h4>
+                    <p>Interactive 3D experience allowing real-time furniture customization with smooth animations</p>
+                    <div class="project-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Three.js</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h4>CODE-TO-DIAGRAM</h4>
+                    <p>Transform code into visual diagrams with intelligent visualization tool</p>
+                    <div class="project-tags">
+                        <span>React</span>
+                        <span>D3.js</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h4>E-Commerce Platform</h4>
+                    <p>Responsive online store with product filtering and smooth checkout process</p>
+                    <div class="project-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>PHP</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-award" style="color: #6366F1;"></i>
+                    Achievements & Certificates
+                </h3>
+
+                <div class="certificates">
+                    <div class="cert-item">
+                        <i class="fas fa-certificate"></i>
+                        <h5>Certified Web Developer</h5>
+                        <p>Full Stack Development • 2024</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-trophy"></i>
+                        <h5>Hackathon Participant</h5>
+                        <p>Innovation Challenge • 2025</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-certificate"></i>
+                        <h5>Certified Python Developer</h5>
+                        <p>Python Development • 2025</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-certificate"></i>
+                        <h5>Certified UX Designer</h5>
+                        <p>User Experience Design • 2024</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-medal"></i>
+                        <h5>Maths Olympiad</h5>
+                        <p>Baroda • 2013</p>
+                    </div>
+                    <div class="cert-item">
+                        <i class="fas fa-certificate"></i>
+                        <h5>IEEE Certificate</h5>
+                        <p>Web Development • 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-clock" style="color: #6366F1;"></i>
+                    Availability
+                </h3>
+                <p style="color: #4a5568; font-size: 0.95rem;">
+                    Open to freelance projects, full-time opportunities, and creative collaborations.
+                    Available for immediate joining.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add this if you want to customize the print behavior
+        document.querySelector('.download-btn').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+</body>
+</html>
